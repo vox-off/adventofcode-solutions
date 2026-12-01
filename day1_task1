@@ -1,0 +1,47 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main(){
+
+    ifstream inputt("input.txt");
+
+    if(!wejscie){
+        cout << "no file";
+        return 1;
+    }
+
+    unordered_map<int,int> nums;
+    int l;
+
+    while(inputt >> nums){
+        nums[l]++;
+    }
+
+    inputt.close();
+
+    for (const auto& p : nums) {
+        cout << "Number " << p.first << " -> " << p.second << "x\n";
+    }
+
+    vector<pair<int,int>> sorted(nums.begin(), nums.end());
+
+    sort(sorted.begin(), sorted.end(), [](const auto& a, const auto& b){
+        return a.second > b.second;
+    });
+
+    cout << "\n";
+    cout << "ANSWER\n";
+
+    int w=1;
+    for(int i{0}; i<3; ++i){
+        cout << "Liczba " << sorted[i].first << " -> " << sorted[i].second << "x\n";
+        w*=sorted[i].first;
+    }
+
+    cout << "\n";
+    cout << "FINAL\n";
+    cout<<w;
+
+    return 0;
+}
