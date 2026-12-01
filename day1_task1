@@ -35,7 +35,7 @@ int main(){
 
     int w=1;
     for(int i{0}; i<3; ++i){
-        cout << "Liczba " << sorted[i].first << " -> " << sorted[i].second << "x\n";
+        cout << "Number " << sorted[i].first << " -> " << sorted[i].second << "x\n";
         w*=sorted[i].first;
     }
 
