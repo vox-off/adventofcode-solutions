@@ -1,0 +1,51 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main(){
+
+    unordered_map<char, int> map = {{'r',1}, {'o', 2}, {'y',3}, {'g', 4}, {'b', 5}, {'v',6}};
+    // red, orange, yellow, green, blue, violet
+
+    ifstream inputt("input2.txt");
+
+    if(!inputt){
+        cout << "no file\n";
+        return 1;
+    }
+
+    int long long distance=0;
+
+    vector<char> chars;
+    char k;
+
+    while(inputt >> k){
+        chars.push_back(k);
+    }
+
+    if(chars[0]=='r'){
+        distance+=6;
+    } else {
+        distance+=map[chars[0]]-map['r'];
+        cout << "1.1 " << "+" << map[chars[1]]-map[chars[0]] << "\n";
+    }
+
+    for(int i{1}; i<chars.size(); ++i){
+        char prev = chars[i - 1];
+
+        if(map[chars[i]]<=map[prev]){
+            distance+=(6-map[prev]+map[chars[i]]);
+            cout << "1. " << "+" << (6-map[prev]+map[chars[i]]) << "\n";
+        } else {
+            distance+=(map[chars[i]]-map[prev]);
+            cout << "2. " << "+" << (map[chars[i]]-map[prev]) << "\n";
+        }
+    }
+
+    cout<< distance << "\n";
+
+    inputt.close();
+
+
+    return 0;
+}
